@@ -25,7 +25,8 @@ describe('first turn', () => {
     tui.key('Enter');
 
     const screen = await tui.waitForScreen('the scripted reply', (s) => screenText(s).includes(REPLY), 45_000);
-    expect(model.requests.some((request) => lastUserText(request).includes(PROMPT))).toBe(true);
+    const request = model.requests.find((candidate) => lastUserText(candidate).includes(PROMPT));
+    expect(request?.messages.at(-1)?.role).toBe('user');
     expect(screenText(screen)).toContain(PROMPT);
     expect(tui.alive()).toBe(true);
   }, 100_000);
