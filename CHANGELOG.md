@@ -4,6 +4,12 @@ All notable changes to GoodVibes TUI.
 
 ---
 
+## [2.1.1] - 2026-11-02
+
+### Fixed
+
+- Restore local llama.cpp replies, including DeepSeek responses after tool calls, by excluding the active assistant rendering block from model requests. This release uses SDK 2.1.1 and daemon 1.29.1 and adds a terminal regression check for the outgoing conversation.
+
 ## [2.1.0] - 2026-09-30
 
 ### Added
@@ -1754,7 +1760,7 @@ First release of the best-in-class program: a full UX-first review of the codeba
 - `bun run tsc --noEmit --pretty false`
 - `bun run smoke:daemon`
 - local `npm pack` install smoke with `GOODVIBES_ASSET_SOURCE_DIR=dist`
-- `/home/buzzkill/Projects/goodvibes-tui/dist/goodvibes-linux-x64 --version` from `/home/buzzkill/Projects/ttest1`
+- The compiled `goodvibes-linux-x64 --version` command from a separate test workspace.
 
 ---
 
