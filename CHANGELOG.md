@@ -4,6 +4,12 @@ All notable changes to GoodVibes TUI.
 
 ---
 
+## [2.1.2] - 2026-11-03
+
+### Fixed
+
+- `/compact` can pause an active turn, compact its settled history, and resume the same turn automatically. Started tool actions finish once before compaction, and Escape still cancels a paused turn.
+
 ## [2.1.1] - 2026-11-02
 
 ### Fixed

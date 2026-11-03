@@ -346,6 +346,7 @@ async function main() {
     getActiveToolCallId: () => streamMetrics.activeToolCallId, toggleMemoryProvenance: () => memoryProvenanceUi.toggle(),
   });
   commandContext.isGenerating = () => orchestrator.isThinking;
+  commandContext.withCompaction = (compact) => orchestrator.withCompaction(compact);
   commandContext.jumpToBookmark = jumpToBookmark; commandContext.scrollToLine = scrollToLine;
   commandContext.clearScreen = () => {
     compositor.resetDiff();

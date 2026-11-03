@@ -168,6 +168,7 @@ export function createBootstrapCommandActions(
   CommandContext,
   | 'renderRequest'
   | 'submitInput'
+  | 'withCompaction'
   | 'executeCommand'
   | 'cancelGeneration'
   | 'clearScreen'
@@ -216,6 +217,7 @@ export function createBootstrapCommandActions(
   return {
     renderRequest: requestRender,
     submitInput: () => unwiredShellAction('submitInput'),
+    withCompaction: () => unwiredShellAction('withCompaction'),
     executeCommand: async () => unwiredShellAction('executeCommand'),
     cancelGeneration: () => unwiredShellAction('cancelGeneration'),
     clearScreen: () => unwiredShellAction('clearScreen'),

@@ -121,6 +121,8 @@ export interface CommandUiActions {
   /** True while an LLM turn is actively streaming. Used to give Escape
    *  cancel-turn precedence over a focused modal's own escape handling. */
   isGenerating?: () => boolean;
+  /** Run history replacement while the active turn is paused at a safe checkpoint. */
+  withCompaction?: <T>(compact: () => Promise<T>) => Promise<T>;
   completeModelSelection?: (selection: {
     model: { id: string; provider: string; displayName: string; registryKey: string };
     effort: string;

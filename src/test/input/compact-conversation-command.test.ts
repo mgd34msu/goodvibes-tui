@@ -40,6 +40,7 @@ function makeContext(opts: {
   capturedCtx: { value: CompactionContext | null };
 }): CommandContext {
   return {
+    withCompaction: async (compact: () => Promise<unknown>) => compact(),
     session: {
       runtime: {
         model: 'test-model',

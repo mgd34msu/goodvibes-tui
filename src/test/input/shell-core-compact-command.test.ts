@@ -17,6 +17,7 @@ import { registerShellCoreCommands } from '../../input/commands/shell-core.ts';
 
 function makeContext(printed: string[]): CommandContext {
   return {
+    withCompaction: async (compact: () => Promise<unknown>) => compact(),
     session: {
       runtime: { model: 'test-model', provider: 'test-provider', debugMode: false, systemPrompt: '', reasoningEffort: '', sessionId: 'session-1' },
       conversationManager: {

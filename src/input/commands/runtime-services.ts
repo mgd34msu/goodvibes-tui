@@ -274,6 +274,11 @@ export interface CompactionRunResult {
  * compaction was skipped or produced no change).
  */
 export async function compactConversation(context: CommandContext): Promise<CompactionRunResult | null> {
+  if (!context.withCompaction) throw new Error('Compaction requires the active session runtime.');
+  return context.withCompaction(() => compactPausedConversation(context));
+}
+
+async function compactPausedConversation(context: CommandContext): Promise<CompactionRunResult | null> {
   const conversationManager = context.session.conversationManager;
   const providerRegistry = context.provider.providerRegistry;
   // Resolve the live context window for the current model so manual /compact

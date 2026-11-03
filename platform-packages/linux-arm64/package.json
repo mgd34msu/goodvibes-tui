@@ -1,6 +1,6 @@
 {
   "name": "@pellux/goodvibes-tui-linux-arm64",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Prebuilt goodvibes terminal binary for linux-arm64, with the matching sqlite-vec native addon (vec0.so). Installed automatically as an optional dependency of @pellux/goodvibes-tui; do not install directly.",
   "license": "MIT",
   "os": [
