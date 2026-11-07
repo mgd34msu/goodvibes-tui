@@ -71,22 +71,9 @@ LAUNCHD_DAEMON_LABEL="sh.goodvibes.daemon"
 # marker) is always left alone and only reported.
 LEGACY_SYSTEMD_DAEMON_UNIT="goodvibes-daemon.service"
 
-# The canonical unit's ExecStart deliberately carries NO endpoint flags
-# (--hostname/--port): the daemon resolves controlPlane.hostMode/host/port from
-# the user's settings at boot, so a host configured for hostMode=network or a
-# non-default port keeps that endpoint across installer upgrades. The in-app
-# install-service writes the same shape (buildManagedDaemonServiceManager),
-# so both paths produce the identical running daemon — pinning endpoint
-# constants here is what silently re-pinned custom-configured hosts back to
-# loopback:3421 behind a success receipt. Only --daemon-home is baked: it names
-# where the settings live, not what they say.
-#
-# --daemon-home takes the daemon's own STATE directory ($HOME/.goodvibes/daemon)
-# — the one holding operator-tokens.json, auth-users.json and
-# daemon-settings.json — not $HOME. Both writers baked $HOME, so a serviced
-# daemon filed its identity a level above where every reader looks and the
-# client that talks to it kept reading an empty operator-tokens.json under
-# .goodvibes/daemon.
+# Managed services use the daemon's default home and configured endpoint.
+# Explicit --daemon-home overrides mark a host as externally managed and disable
+# native automatic updates, so the ordinary installed service omits that flag.
 
 # Verify settle used by the supervised transfer: seconds between the two
 # post-start probes (a Type=simple unit reports 'active' from fork onward, so a
@@ -707,12 +694,8 @@ unit_daemon_home_value() {
   printf '%s' "$_uv"
 }
 
-# True when the unit/plist launches the daemon with its own state directory
-# ($HOME/.goodvibes/daemon) as --daemon-home. The flag being PRESENT is not
-# currency: a unit carrying any other value points the daemon's identity at
-# the wrong directory — a daemon launched that way runs, answers status, and
-# serves nothing, because its channel workers open an empty store. Currency
-# requires the value.
+# The installed daemon owns its normal home without an explicit override.
+# Older managed units are regenerated to this form so native updates can run.
 unit_daemon_home_is_canonical() {
   [ -z "$(unit_daemon_home_value "$1")" ]
 }
@@ -1991,7 +1974,7 @@ prune_old_webui_bundles() {
   [ -d "$WEBUI_ROOT" ] || return 0
   for _old in "$WEBUI_ROOT"/*; do
     [ -d "$_old" ] || continue
-    [ "$(basename "$_old")" = "$_keep" ] && continue
+    [ "${_old##*/}" = "$_keep" ] && continue
     rm -rf "$_old"
     say "  removed    $_old (superseded)"
   done
@@ -2774,6 +2757,20 @@ main() {
   resolve_platform
 
   if [ "$UNINSTALL" = "1" ]; then
+    for installed_command in goodvibes goodvibes-daemon goodvibes-agent; do
+      command_path="$INSTALL_DIR/$installed_command"
+      if [ -L "$command_path" ]; then
+        linked=$(readlink "$command_path")
+        case "$linked" in
+          */commands/goodvibes|*/commands/goodvibes-daemon|*/commands/goodvibes-agent)
+            owned_prefix=$(dirname "$(dirname "$linked")")
+            if [ -f "$owned_prefix/installation.json" ]; then
+              [ -x "$owned_prefix/current/runtime/bun" ] && [ -f "$owned_prefix/current/uninstall.js" ] || fail 'The receipt-owned uninstaller is missing; restore that installation before removing it.'
+              exec "$owned_prefix/current/runtime/bun" "$owned_prefix/current/uninstall.js" --prefix "$owned_prefix"
+            fi ;;
+        esac
+      fi
+    done
     run_uninstall
     return 0
   fi
