@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> **This repository has moved to the GoodVibes monorepo: [mgd34msu/goodvibes](https://github.com/mgd34msu/goodvibes).**
+>
+> `goodvibes-tui` now lives at [`products/tui`](https://github.com/mgd34msu/goodvibes/tree/main/products/tui) alongside the engine, daemon, personal assistant, web UI, and Jev decision layer. All new development, issues, and releases happen in [mgd34msu/goodvibes](https://github.com/mgd34msu/goodvibes).
+>
+> **Install the latest unified release:** `curl -fsSL https://goodvibes.sh/install.sh | sh`
+
+---
+
 # goodvibes-tui
 
 [![CI](https://github.com/mgd34msu/goodvibes-tui/actions/workflows/ci.yml/badge.svg)](https://github.com/mgd34msu/goodvibes-tui/actions/workflows/ci.yml)
